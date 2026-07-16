@@ -1,0 +1,20 @@
+Q: What authentication method does the API use?
+A: The API uses OAuth 2.0 with client credentials. You'll need a client ID and secret, issued after your integration request is approved.
+
+Q: How long does the onboarding process take?
+A: Typical onboarding takes 5–10 business days, covering credential setup, sandbox testing, and go-live approval.
+
+Q: My XML payloads are being rejected — what's the most common cause?
+A: The most common cause is a mismatched or missing required field in the schema (e.g. missing timestamp or malformed date format). Validate your payload against the latest XML schema documentation before resubmitting.
+
+Q: What's the SLA for support tickets?
+A: Standard technical support tickets are answered within 24 hours. Critical production issues are escalated and addressed immediately.
+
+Q: Do you support sandbox/test environments?
+A: Yes. All partners get access to a sandbox environment for testing before moving to production credentials.
+
+Q: How do I report a recurring error?
+A: Include the request ID, timestamp, and full error response when contacting support — this lets us trace the exact failed call instead of guessing.
+
+Q: Can I integrate via webhook instead of polling?
+A: Yes, webhooks are supported and recommended for real-time updates. Polling is available as a fallback but has a minimum 15-minute interval.
