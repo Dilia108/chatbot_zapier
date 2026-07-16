@@ -39,11 +39,18 @@ Building this surfaced a few real, non-obvious issues — worth noting since dia
 - **Free-tier knowledge source limits:** custom knowledge-source uploads weren't consistently available on the free plan, so the FAQ content was folded into the chatbot's directive instead — functionally similar for a knowledge base this size, just less scalable.
 - **Trigger testing in Preview vs. live link:** conversations run in Zapier's in-app Preview pane don't reliably fire the "Conversation Completed" trigger — testing had to go through the public chatbot link instead.
 - **Google Sheets "used range" issue:** new rows were being appended after row 1000 instead of directly below the actual data, due to Google Sheets' internal "used range" tracking on the original tab. Fixed by starting a clean worksheet.
-- **Trigger latency:** the "Conversation Completed" trigger only fires after a period of inactivity, not instantly after the last message — so there's a natural few-minute delay between a conversation ending and the row appearing in the sheet. This is expected behavior, not a fault in the automation.
+- **Trigger latency:** the "Conversation Completed" trigger only fires after 5 minutes of inactivity, not instantly after the last message — so there's a natural delay between a conversation ending and the row appearing in the sheet. This is expected, documented behavior, not a fault in the automation.
+- **Resumed conversations don't re-log (platform limitation, not a bug in this build):** the "Chatbot Conversation Completed" trigger appears to fire only once per conversation ID. If a visitor returns to the same session hours later and continues chatting, that follow-up exchange does not create a new row — only the first completed segment gets logged. Verified directly: a conversation that resumed after 15+ minutes of inactivity fired the trigger once (confirmed in Zap History and the Sheet), but a second resumption of the same conversation later that day never re-triggered, despite far exceeding the 5-minute inactivity window. In practice this affects repeated manual testing more than real usage, since most real visitors start a fresh session rather than reopening the same conversation — but it's a genuine platform constraint worth knowing, not something fixable from the Zap side with the current trigger set. Reported to the Zapier Chatbots team for clarification.
+- **Cross-validated the logging pipeline against the platform's own Analytics dashboard** (Chatbots → Build → Analytics), comparing conversation counts there against row counts in the Google Sheet to confirm the automation wasn't silently dropping data during normal (non-resumed) use.
+
+## Other trigger types explored
+
+While debugging, I also reviewed **New Chatbot Feedback** — a separate instant trigger that fires per-message whenever a visitor rates a bot response with 👍/👎, rather than logging a full conversation. Not used in the current build, but a natural "phase 2" addition: a second Zap (New Chatbot Feedback → Google Sheets/Slack) could track which specific answers get rated poorly, complementing the conversation-level log with message-level quality signal.
 
 ## Possible next steps
 
-- Add a second automation branch (e.g. Slack notification for unanswered/out-of-scope questions)
+- Add a second Zap using the **New Chatbot Feedback** trigger to track thumbs-down responses separately, for answer-quality monitoring
+- Add a Slack notification branch for unanswered/out-of-scope questions
 - Move from a static FAQ to a proper knowledge source once on a paid/trial tier
 - Track resolution rate (how often the bot answers vs. redirects to human support)
 
