@@ -65,5 +65,5 @@
 
 **Zap Name:** Chatbot Conversation to Google Sheets Row
 
-Currently as per setup, the line in google sheet will only be added once the exchange is considered completed. For real-time per-message, is a limitation. 
+Currently as per setup, the line in google sheet will only be added once the exchange is considered completed - the trigger fires exactly 5 minutes after the last message is sent. Real-time per-message, is a limitation. 
 
