@@ -10,7 +10,7 @@ A working AI chatbot + automation demo, built to explore how conversational AI a
 
 The chatbot acts as a first-line technical support assistant for a fictional SaaS API integration platform. It answers common partner questions — authentication, onboarding timelines, XML/API troubleshooting, SLAs, sandbox access — using a defined knowledge source, and clearly redirects to human support for anything outside its scope (billing, account issues, unrelated topics) rather than guessing.
 
-Every completed conversation is automatically logged to a Google Sheet via a connected Zap, so the conversation history is captured without any manual work.
+Every completed conversation is automatically logged to a Google Sheet via a connected Zap, so the conversation history is captured without any manual work (https://docs.google.com/spreadsheets/d/19B4Dn9UugBrfK8rqPTY-LL9SsBL7W7PD8l0eyR6g6GI/edit?usp=sharing)
 
 ## Why I built it
 
