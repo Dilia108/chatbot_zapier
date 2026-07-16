@@ -49,4 +49,4 @@ Building this surfaced a few real, non-obvious issues — worth noting since dia
 
 ---
 
-*Built by Dilia Navarro — [LinkedIn]*
+*Built by Dilia Navarro — [www.linkedin.com/in/dilia-navarro-661a20179]*
